@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>من انا</title>
+  <link rel="stylesheet" href="style-about.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <a href="index.html"><img src="6.png" alt="شعار الموقع"></a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="schedules.html">جداول مقترحه</a></li>
+    <li><a href="about.html" class="active">من انا</a></li>
+  </ul>
+</nav>
+
+<section class="about-hero">
+  <img src="5.png" alt="فريق الموقع">
+  <div class="hero-text">
+    تعرف عليّ وعلى رؤيتي
+  </div>
+</section>
+
+<section class="about-content">
+  <h1>من انا</h1>
+  <p>
+    انا البراء سامر الشريف طالب مهتم بتعليم إدارة الوقت للفئة العمرية من 10 إلى 15 سنة. 
+    هدفي هو تبسيط مفاهيم تنظيم الوقت وتقديمها بطريقة ممتعة وتفاعلية تساعد الطلاب على التعلم وتحقيق أهدافهم بسهولة.
+  </p>
+
+  <h2>رؤيتي</h2>
+  <p>
+    رؤيتي هي تمكين الطلاب من اكتساب مهارات إدارة الوقت منذ الصغر، بحيث يصبح لديهم وعي بأهمية الوقت وكيفية استخدامه بشكل فعّال لتحقيق نتائج مذهلة في الدراسة والحياة اليومية.
+  </p>
+
+  <h2>مهمتي</h2>
+  <p>
+    مهمتي تقديم محتوى تعليمي عملي وسهل الفهم، مع أدوات تفاعلية تساعد الطلاب على متابعة مهامهم، وتعلم تنظيم وقتهم بشكل ممتع وشيق، مما يزيد من إنتاجيتهم ونجاحهم الشخصي.
+  </p>
+</section>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    const seconds = now.getSeconds();
+    const minutes = now.getMinutes();
+    const hours = now.getHours();
+
+    // كل عقرب يتحرك بناءً على الوقت الحقيقي
+    const secondDeg = seconds * 6; // 360 / 60
+    const minuteDeg = (minutes * 6) + (seconds * 0.1); // العقرب يتحرك مع الوقت
+    const hourDeg = (hours % 12) * 30 + (minutes * 0.5); // 360 / 12
+
+    document.getElementById("second").style.transform = `rotate(${secondDeg}deg)`;
+    document.getElementById("minute").style.transform = `rotate(${minuteDeg}deg)`;
+    document.getElementById("hour").style.transform = `rotate(${hourDeg}deg)`;
+  }
+
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+
+<!-- زر الوضع الليلي والنهاري -->
+<div class="theme-toggle" id="themeToggle">
+  <span class="sun">☀️</span>
+  <span class="moon">🌙</span>
+</div>
+
+<script>
+  const themeToggle = document.getElementById('themeToggle');
+  const body = document.body;
+
+  // تأكد إذا المستخدم اختار وضع سابق
+  if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark-mode');
+  }
+
+  themeToggle.addEventListener('click', () => {
+    body.classList.toggle('dark-mode');
+    if (body.classList.contains('dark-mode')) {
+      localStorage.setItem('theme', 'dark');
+    } else {
+      localStorage.setItem('theme', 'light');
+    }
+  });
+</script>
+
+<footer>
+  حقوق للطالب البراء سامر الشريف © 2025
+</footer>
+
+</body>
+</html>

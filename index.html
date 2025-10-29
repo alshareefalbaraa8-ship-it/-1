@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طريقة إدارة الوقت - الرئيسية</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <a href="index.html"><img src="6.png" alt="شعار الموقع"></a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">الرئيسية</a></li>
+    <li><a href="schedules.html">جداول مقترحه</a></li>
+    <li><a href="about.html">من انا</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <img src="1.png" alt="واجهة الموقع">
+  <div class="hero-text">
+    تعلم كيفية إدارة وقتك بسهولة
+  </div>
+</section>
+
+<section class="intro-box">
+  <h2>كيفية إدارة وقتك لتحقيق نتائج مبهرة</h2>
+  <p>
+    في الوقت الحالي الكثير منا يُعاني من تشويش في وقته ولا يعرف كيف يدير وقته بنجاح،
+    ومن أسباب هذا التشويش هي الأجهزة المحمولة (الموبايل) والحواسيب ألخ...
+    فيما يأتي طرق معالجة هذه المشكلة وتعلم كيف تدير وقتك.
+  </p>
+
+  <div class="image-grid">
+    <a href="steps.html" class="image-card">
+      <img src="2.png" alt="خطوات إدارة وقتك">
+      <span>خطوات إدارة وقتك</span>
+    </a>
+    <a href="benefits.html" class="image-card">
+      <img src="3.png" alt="فوائد إدارة الوقت">
+      <span>فوائد إدارة الوقت</span>
+    </a>
+    <a href="better-time.html" class="image-card">
+      <img src="4.png" alt="كيف تتمكن من إدارة وقتك بشكل أفضل">
+      <span>كيف تتمكن من إدارة وقتك بشكل أفضل</span>
+    </a>
+  </div>
+</section>
+<div class="analog-clock" id="clockBox">
+  <div class="number number12">12</div>
+  <div class="number number3">3</div>
+  <div class="number number6">6</div>
+  <div class="number number9">9</div>
+
+  <div class="hand hour" id="hour"></div>
+  <div class="hand minute" id="minute"></div>
+  <div class="hand second" id="second"></div>
+  <div class="center"></div>
+</div>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    const seconds = now.getSeconds();
+    const minutes = now.getMinutes();
+    const hours = now.getHours();
+
+    // كل عقرب يتحرك بناءً على الوقت الحقيقي
+    const secondDeg = seconds * 6; // 360 / 60
+    const minuteDeg = (minutes * 6) + (seconds * 0.1); // العقرب يتحرك مع الوقت
+    const hourDeg = (hours % 12) * 30 + (minutes * 0.5); // 360 / 12
+
+    document.getElementById("second").style.transform = `rotate(${secondDeg}deg)`;
+    document.getElementById("minute").style.transform = `rotate(${minuteDeg}deg)`;
+    document.getElementById("hour").style.transform = `rotate(${hourDeg}deg)`;
+  }
+
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+
+<!-- زر الوضع الليلي والنهاري -->
+<div class="theme-toggle" id="themeToggle">
+  <span class="sun">☀️</span>
+  <span class="moon">🌙</span>
+</div>
+
+<script>
+  const themeToggle = document.getElementById('themeToggle');
+  const body = document.body;
+
+  // تأكد إذا المستخدم اختار وضع سابق
+  if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark-mode');
+  }
+
+  themeToggle.addEventListener('click', () => {
+    body.classList.toggle('dark-mode');
+    if (body.classList.contains('dark-mode')) {
+      localStorage.setItem('theme', 'dark');
+    } else {
+      localStorage.setItem('theme', 'light');
+    }
+  });
+</script>
+
+
+<footer>
+  حقوق للطالب البراء سامر الشريف © 2025
+</footer>
+
+</body>
+</html>

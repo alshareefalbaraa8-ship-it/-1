@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جداول مقطعة</title>
+  <link rel="stylesheet" href="style-schedules.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <a href="index.html"><img src="6.png" alt="شعار الموقع"></a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="schedules.html" class="active">جداول مقترحه</a></li>
+    <li><a href="about.html">من انا</a></li>
+  </ul>
+</nav>
+
+<section class="schedules-section">
+  <h1>جداول مقطعة لتنظيم وقتك</h1>
+  <p>يمكنك تحميل الجداول التالية لمساعدتك في إدارة وتنظيم وقتك اليومي والدراسي:</p>
+
+  <div class="download-box">
+    <a href="جداول يومية.pdf" download class="download-link">📗 جدول المهام اليومية</a>
+  </div>
+</section>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    const seconds = now.getSeconds();
+    const minutes = now.getMinutes();
+    const hours = now.getHours();
+
+    // كل عقرب يتحرك بناءً على الوقت الحقيقي
+    const secondDeg = seconds * 6; // 360 / 60
+    const minuteDeg = (minutes * 6) + (seconds * 0.1); // العقرب يتحرك مع الوقت
+    const hourDeg = (hours % 12) * 30 + (minutes * 0.5); // 360 / 12
+
+    document.getElementById("second").style.transform = `rotate(${secondDeg}deg)`;
+    document.getElementById("minute").style.transform = `rotate(${minuteDeg}deg)`;
+    document.getElementById("hour").style.transform = `rotate(${hourDeg}deg)`;
+  }
+
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+
+<!-- زر الوضع الليلي والنهاري -->
+<div class="theme-toggle" id="themeToggle">
+  <span class="sun">☀️</span>
+  <span class="moon">🌙</span>
+</div>
+
+<script>
+  const themeToggle = document.getElementById('themeToggle');
+  const body = document.body;
+
+  // تأكد إذا المستخدم اختار وضع سابق
+  if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark-mode');
+  }
+
+  themeToggle.addEventListener('click', () => {
+    body.classList.toggle('dark-mode');
+    if (body.classList.contains('dark-mode')) {
+      localStorage.setItem('theme', 'dark');
+    } else {
+      localStorage.setItem('theme', 'light');
+    }
+  });
+</script>
+
+<footer>
+  حقوق للطالب البراء سامر الشريف © 2025
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خطوات إدارة وقتك</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+<div class="logo">
+  <a href="index.html">
+    <img src="6.png" alt="شعار الموقع">
+  </a>
+</div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="schedules.html">جداول مقترحه</a></li>
+    <li><a href="about.html">من انا</a></li>
+  </ul>
+</nav>
+
+<h1 style="font-size:48px; color:#ffb74d; font-weight:bold; text-align:center; margin:40px 0;">
+  خطوات إدارة وقتك
+</h1>
+
+<section class="intro-box">
+  <div class="content-box">
+    <img src="2.png
+    " alt="خطوات إدارة الوقت" style="max-width:70%; border-radius:10px; margin-bottom:20px;">
+
+    <p style="font-size:16px; line-height:1.8; color:#333; text-align:justify;">
+      عندما يتعلق الأمر بكيفية إدارة وقتك فيجب عليك تحديد أين يذهب وقتك مثل الأسباب الذي ذكرناها قبل قليل،
+      لأنه قد تعتقد أنك تقضي وقت قليل على الهاتف وهو يكون عكس هكذا تماماً.
+      ومن أسهل الطرق التي يمكنك أن تتبعها لتنظيم وقتك هو إعداد جدول والالتزام به
+      وإغلاق جميع الأجهزة الذكية التي تربطك بالإنترنت،
+      بالتالي يمكنك إنجاز مهامك بشكل جيد مثل (إنهاء واجبك المدرسي أو الانتهاء من الدراسة ألخ...).
+    </p>
+
+  <h2 style="font-size:20px; color:#ffb74d; font-weight:bold; margin-top:30px; text-align:right;">
+  تعيين مدة زمنية لكل مهمة
+</h2>
+
+
+    <p style="font-size:16px; line-height:1.8; color:#000; text-align:justify;">
+      عندما تحدد وقت لكل مهمة هذا سوف يقلل من التشتت ويساعدك على تنظيم وقتك.
+      على سبيل المثال، إذا كان لديك واجب مدرسي تريد أن تبدأ به على الساعة الثامنة مساءًا
+      وتريد الانتهاء من حل الواجب على الساعة العاشرة مساءًا،
+      خلال هذه الساعتين ابتعد عن مصادر اللهو والتشتيت مثل الهاتف المحمول،
+      أبعده عنك لكي تستطيع الانتهاء خلال الفترة المحددة.
+    </p>
+  </div>
+</section>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    const seconds = now.getSeconds();
+    const minutes = now.getMinutes();
+    const hours = now.getHours();
+
+    // كل عقرب يتحرك بناءً على الوقت الحقيقي
+    const secondDeg = seconds * 6; // 360 / 60
+    const minuteDeg = (minutes * 6) + (seconds * 0.1); // العقرب يتحرك مع الوقت
+    const hourDeg = (hours % 12) * 30 + (minutes * 0.5); // 360 / 12
+
+    document.getElementById("second").style.transform = `rotate(${secondDeg}deg)`;
+    document.getElementById("minute").style.transform = `rotate(${minuteDeg}deg)`;
+    document.getElementById("hour").style.transform = `rotate(${hourDeg}deg)`;
+  }
+
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+
+<!-- زر الوضع الليلي والنهاري -->
+<div class="theme-toggle" id="themeToggle">
+  <span class="sun">☀️</span>
+  <span class="moon">🌙</span>
+</div>
+
+<script>
+  const themeToggle = document.getElementById('themeToggle');
+  const body = document.body;
+
+  // تأكد إذا المستخدم اختار وضع سابق
+  if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark-mode');
+  }
+
+  themeToggle.addEventListener('click', () => {
+    body.classList.toggle('dark-mode');
+    if (body.classList.contains('dark-mode')) {
+      localStorage.setItem('theme', 'dark');
+    } else {
+      localStorage.setItem('theme', 'light');
+    }
+  });
+</script>
+
+<footer>
+  حقوق للطالب البراء سامر الشريف © 2025
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كيف تتمكن من إدارة وقتك بشكل أفضل</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <a href="index.html">
+      <img src="6.png" alt="شعار الموقع">
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li> 
+    <li><a href="schedules.html">جداول مقترحه</a></li>
+    <li><a href="about.html">من انا</a></li>
+  </ul>
+</nav>
+
+<h1 style="font-size:48px; color:#ffb74d; font-weight:bold; text-align:center; margin:40px 0;">
+  كيف تتمكن من إدارة وقتك بشكل أفضل
+</h1>
+
+<section class="intro-box">
+  <div class="content-box" style="direction:rtl; text-align:right;">
+    <img src="4.png" alt="كيف تتمكن من إدارة وقتك بشكل أفضل" style="max-width:70%; border-radius:10px; margin-bottom:20px; display:block; margin-left:auto; margin-right:auto;">
+
+    <h2 style="font-size:18px; font-weight:bold; margin-bottom:10px; color:#000;">
+      تعلم تقول لا:
+    </h2>
+    <p style="font-size:16px; line-height:1.8; color:#333; margin-bottom:25px;">
+      بالتأكيد لا أحد يريد أن يجرح شخص يحبه أو يرفض له طلب، لكن كون هناك الكثير من الواجبات أو المشاريع ف يكون إهدار حقيقي للوقت خاصة إذا كان وقتك لا يسمح بذلك، لذلك إذا كان لديك الكثير من المهام لتقوم بها يمكنك رفض دعوة العشاء أو مساعدة زملائك في مشروع ما حتى يكون لديك وقت فراغ حقيقي ووقتها يمكنك التخطيط وتنظيم الوقت.
+    </p>
+
+    <h2 style="font-size:18px; font-weight:bold; margin-bottom:10px; color:#000;">
+      لا تضيّع وقتك في الانتظار:
+    </h2>
+    <p style="font-size:16px; line-height:1.8; color:#333;">
+      من أهم الطرق للتخطيط وتنظيم الوقت هي أن نسمع كثيرًا عن رواد الأعمال وأصحاب المؤسسات الكبرى أنهم يكرهون الانتظار، وهل ذلك لأنهم أشخاص غير صبورين؟ بالطبع لا، ولكن يعتبر الانتظار إهدار للوقت حتى ولو كان بضع دقائق وذلك لأنهم يعرفون قيمة الوقت، ومن يعرف قيمة الوقت جيدًا يكره الانتظار.
+    </p>
+  </div>
+</section>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    const seconds = now.getSeconds();
+    const minutes = now.getMinutes();
+    const hours = now.getHours();
+
+    // كل عقرب يتحرك بناءً على الوقت الحقيقي
+    const secondDeg = seconds * 6; // 360 / 60
+    const minuteDeg = (minutes * 6) + (seconds * 0.1); // العقرب يتحرك مع الوقت
+    const hourDeg = (hours % 12) * 30 + (minutes * 0.5); // 360 / 12
+
+    document.getElementById("second").style.transform = `rotate(${secondDeg}deg)`;
+    document.getElementById("minute").style.transform = `rotate(${minuteDeg}deg)`;
+    document.getElementById("hour").style.transform = `rotate(${hourDeg}deg)`;
+  }
+
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+<!-- زر الوضع الليلي والنهاري -->
+<div class="theme-toggle" id="themeToggle">
+  <span class="sun">☀️</span>
+  <span class="moon">🌙</span>
+</div>
+
+<script>
+  const themeToggle = document.getElementById('themeToggle');
+  const body = document.body;
+
+  // تأكد إذا المستخدم اختار وضع سابق
+  if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark-mode');
+  }
+
+  themeToggle.addEventListener('click', () => {
+    body.classList.toggle('dark-mode');
+    if (body.classList.contains('dark-mode')) {
+      localStorage.setItem('theme', 'dark');
+    } else {
+      localStorage.setItem('theme', 'light');
+    }
+  });
+</script>
+
+<footer>
+  حقوق للطالب البراء سامر الشريف © 2025
+</footer>
+
+</body>
+</html>
